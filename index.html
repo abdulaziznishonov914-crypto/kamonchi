@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>O'rmon Kamonchisi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">Ball:</span>
+          <span id="scoreValue" class="hud-value">0</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Bosqich:</span>
+          <span id="levelValue" class="hud-value">1</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Kamondosh:</span>
+          <span id="arrowsValue" class="hud-value">12</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">Rekord:</span>
+          <span id="highScoreValue" class="hud-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill combo-pill hidden" id="comboPill">
+          <span id="comboValue" class="hud-value">x2</span>
+        </div>
+        <button id="soundBtn" class="icon-btn" type="button" title="Ovozni yoqish/o'chirish" aria-label="Ovozni yoqish yoki o'chirish">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay visible">
+      <div class="card">
+        <div class="badge" id="overlayBadge">O'RMON ARKADASI</div>
+        <h1 id="overlayTitle">O'rmon Kamonchisi</h1>
+        <p id="overlayDesc">
+          O'rmon maydonidagi quvnoq hayvonlar va nishonlarga kamondan aniq o'q uzib, eng ko'p ball to'plang! Tortish kuchini oshirish uchun bosing yoki ushlab turing.
+        </p>
+
+        <div class="legend">
+          <div class="legend-item"><span class="dot bunny"></span> Quvnoq quyon (+20)</div>
+          <div class="legend-item"><span class="dot squirrel"></span> Chaqqon olmaxon (+35)</div>
+          <div class="legend-item"><span class="dot fox"></span> Ayyor tulki (+50)</div>
+          <div class="legend-item"><span class="dot deer"></span> Shoxdor bug'u (+80)</div>
+          <div class="legend-item"><span class="dot gold"></span> Oltin nishon (+120, +3 o'q)</div>
+          <div class="legend-item"><span class="dot leaf"></span> Ketma-ket aniq zarba = Kombo!</div>
+        </div>
+
+        <div id="finalStats" class="stats-box hidden">
+          <div><span>Yakuniy ball:</span> <strong id="finalScore">0</strong></div>
+          <div><span>Yetilgan bosqich:</span> <strong id="finalLevel">1</strong></div>
+          <div><span>Eng yuqori rekord:</span> <strong id="finalHighScore">0</strong></div>
+        </div>
+
+        <button id="startBtn" class="primary-btn" type="button">O'yinni boshlash</button>
+        <p class="controls-hint">
+          Sichqoncha / Sensor ekran: bosing yoki ushlab turing va qo'yib yuboring<br />
+          Klaviatura: <strong>↑ / ↓</strong> burchak, <strong>Probel</strong> tortish va otish
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
